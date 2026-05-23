@@ -1,0 +1,27 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Înregistrare</h1>
+
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <form method="post" enctype="multipart/form-data">
+        <input name="first_name" placeholder="Nume" required>
+        <input name="last_name" placeholder="Prenume" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Parolă" required>
+        <select name="role">
+          <option value="nuntas">Nuntaș</option>
+          <option value="organizator">Organizator/Miri</option>
+        </select>
+        <textarea name="description" placeholder="Scurtă descriere"></textarea>
+        <label>
+          Imagine profil
+          <input name="profile_image" type="file" accept="image/*">
+        </label>
+        <button>Înregistrează-mă</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

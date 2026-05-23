@@ -1,0 +1,20 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Adaugă nuntă nouă</h1>
+
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <form method="post" action="/weddings">
+        <input name="title" placeholder="Titlu eveniment" required>
+        <input name="location" placeholder="Locație" required>
+        <input name="event_date" type="date" required>
+        <input name="free_seats" type="number" min="1" placeholder="Număr locuri disponibile" required>
+        <input name="estimated_gift" type="number" min="1" placeholder="Valoare estimată dar" required>
+        <textarea name="description" placeholder="Descriere eveniment"></textarea>
+        <button>Publică eveniment</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

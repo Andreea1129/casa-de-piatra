@@ -1,0 +1,18 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Lasă recenzie</h1>
+
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <form method="post" action="/reviews">
+        <input type="hidden" name="wedding_id" value="${weddingId}">
+        <input type="hidden" name="reviewed_id" value="${reviewedId}">
+        <input name="stars" type="number" min="1" max="5" placeholder="Notă 1-5" required>
+        <textarea name="comment" placeholder="Comentariu" required></textarea>
+        <button>Salvează recenzia</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

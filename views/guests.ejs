@@ -1,0 +1,42 @@
+<%
+const body = `
+<h1>Caută nuntași disponibili</h1>
+
+${message ? `<p class="ok">${message}</p>` : ''}
+
+${weddings.length === 0 ? '<p>Nu există nunți publicate momentan.</p>' : ''}
+
+<div class="grid">
+  ${
+    guests.map(g => `
+      <div class="card">
+        <h3>${g.first_name} ${g.last_name}</h3>
+
+        <p>${g.description || 'Fără descriere.'}</p>
+
+        ${g.profile_image ? `<img class="avatar" src="${g.profile_image}">` : ''}
+
+        ${
+          weddings.length > 0
+            ? `
+              <form method="post" action="/guests/invite">
+                <input type="hidden" name="guest_id" value="${g.id}">
+
+                <label>Alege nunta:</label>
+                <select name="wedding_id" required>
+                  ${weddings.map(w => `<option value="${w.id}">${w.title} (${w.first_name} ${w.last_name})</option>`).join('')}
+                </select>
+
+                <button>Trimite invitație</button>
+              </form>
+            `
+            : ''
+        }
+      </div>
+    `).join('') || '<p>Nu există nuntași disponibili momentan.</p>'
+  }
+</div>
+`;
+%>
+
+<%- include('layout', { body }) %>

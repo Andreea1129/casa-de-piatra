@@ -1,0 +1,50 @@
+<%
+let actionHtml = '';
+
+if (!user) {
+  actionHtml = '<a class="btn" href="/login">Autentifică-te ca să aplici</a>';
+} else if (user.role === 'organizator') {
+  actionHtml = '<p class="warn">Organizatorii nu pot aplica la nunți.</p>';
+} else if (alreadyApplied) {
+  actionHtml = `<p class="warn">Ai aplicat deja pentru această nuntă. Status: <b>${alreadyApplied.status}</b></p>`;
+} else if (w && w.free_seats < 1) {
+  actionHtml = '<p class="bad">Nu mai sunt locuri libere.</p>';
+} else {
+  actionHtml = `
+    <form method="post" action="/weddings/${w.id}/apply">
+      <button type="submit">Aplică pentru participare</button>
+    </form>
+  `;
+}
+
+const body = w
+  ? `
+    <article class="card wide">
+      <h1>${w.title}</h1>
+
+      <p><b>Organizator:</b> ${w.first_name} ${w.last_name}</p>
+      <p><b>Locație:</b> ${w.location}</p>
+      <p><b>Data:</b> ${w.event_date}</p>
+      <p><b>Locuri libere:</b> ${w.free_seats}</p>
+      <p><b>Dar estimat:</b> ${w.estimated_gift} RON</p>
+      <p>${w.description || ''}</p>
+
+      ${actionHtml}
+    </article>
+
+    <h2>Recenzii</h2>
+
+    ${
+      reviews.map(r => `
+        <div class="card">
+          <b>${r.stars}/5 stele</b>
+          <p>${r.comment}</p>
+          <small>${r.first_name} ${r.last_name}</small>
+        </div>
+      `).join('') || '<p>Nu există recenzii încă.</p>'
+    }
+  `
+  : '<p>Nunta nu există.</p>';
+%>
+
+<%- include('layout', { body }) %>

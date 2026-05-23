@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff8f2;
+  color: #33231c;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  background: #fff;
+  box-shadow: 0 2px 14px #0001;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  margin: 0 8px;
+  color: #7b3f31;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.logo {
+  font-size: 24px;
+  color: #b06a55;
+}
+
+main {
+  padding: 32px 8%;
+}
+
+.hero {
+  padding: 50px;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #ffe0d4, #fff);
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card,
+.formbox {
+  background: #fff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 8px 24px #00000012;
+  margin-bottom: 18px;
+}
+
+.wide {
+  max-width: 850px;
+}
+
+.formbox {
+  max-width: 560px;
+  margin: auto;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 14px;
+  border: 1px solid #e5c7bd;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button,
+.btn {
+  display: inline-block;
+  background: #b06a55;
+  color: white;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 4px 0;
+}
+
+.secondary {
+  background: #77615a;
+}
+
+.danger {
+  background: #a62525;
+}
+
+.err {
+  background: #ffe0e0;
+  color: #922;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.ok {
+  background: #e4ffe0;
+  color: #286b25;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #f8efe9;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.avatar {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  nav {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+
+.warn {
+  background: #fff8dc;
+  color: #856404;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.bad {
+  background: #ffe0e0;
+  color: #922;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.filters input {
+  width: auto;
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.filters button {
+  flex: 0 0 auto;
+}
+
+.filters a {
+  color: #b06a55;
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 4px;
+}

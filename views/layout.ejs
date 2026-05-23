@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa-de-Piatra</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="/">Casa-de-Piatra</a>
+      <div>
+        <a href="/">Nunți</a>
+
+        <% if (user) { %>
+          <% if (user.role === 'organizator') { %>
+            <a href="/dashboard">Dashboard</a>
+          <% } %>
+
+          <% if (user.role === 'nuntas') { %>
+            <a href="/history">Istoric participări</a>
+          <% } %>
+
+          <% if (user && user.role === 'organizator') { %>
+            <a href="/weddings/new">Adaugă nuntă</a>
+          <% } %>
+
+          <% if (user && user.role === 'organizator') { %>
+            <a href="/guests">Caută nuntași</a>
+          <% } %>
+
+          <a href="/account">Contul meu</a>
+          <a href="/logout">Logout</a>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% } %>
+      </div>
+    </nav>
+
+    <main><%- body %></main>
+  </body>
+</html>

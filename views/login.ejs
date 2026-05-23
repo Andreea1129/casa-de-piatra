@@ -1,0 +1,18 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Autentificare</h1>
+
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <form method="post">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Parolă" required>
+        <button>Login</button>
+      </form>
+
+      <p><a href="/forgot">Am uitat parola</a></p>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

@@ -1,0 +1,42 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Contul meu</h1>
+
+      ${message ? `<p class="ok">${message}</p>` : ''}
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <p><b>Nume:</b> ${user.first_name} ${user.last_name}</p>
+      <p><b>Email:</b> ${user.email}</p>
+
+      <a class="btn" href="/profile/${user.id}">Vezi profilul meu public</a>
+
+      <h2>Schimbare parolă</h2>
+
+      <form method="post" action="/account/password">
+        <input name="old_password" type="password" placeholder="Parola veche" required>
+        <input name="new_password" type="password" placeholder="Parola nouă" required>
+        <button>Schimbă parola</button>
+      </form>
+
+      ${user.role === 'nuntas' ? `
+        <h2>Disponibilitate</h2>
+
+        <p>Când ești indisponibil, nu vei apărea în lista de nuntași pentru organizatori.</p>
+
+        <form method="post" action="/account/availability">
+          <button name="available" value="${user.available ? '0' : '1'}" class="${user.available ? 'secondary' : ''}">
+            ${user.available ? 'Setează-te ca indisponibil' : 'Setează-te ca disponibil'}
+          </button>
+        </form>
+      ` : ''}
+
+      <h2>GDPR</h2>
+
+      <form method="post" action="/account/delete" onsubmit="return confirm('Sigur ștergi contul?')">
+        <button class="danger">Șterge contul meu</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

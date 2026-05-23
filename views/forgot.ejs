@@ -1,0 +1,16 @@
+<%
+  const body = `
+    <div class="formbox">
+      <h1>Resetare parolă</h1>
+
+      ${message ? `<p class="ok">${message}</p>` : ''}
+      ${error ? `<p class="err">${error}</p>` : ''}
+
+      <form method="post">
+        <input name="email" type="email" placeholder="Email" required>
+        <button>Trimite parolă nouă</button>
+      </form>
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>

@@ -1,0 +1,158 @@
+<%
+function appStatus(a) {
+  if (a.status === 'cerere_trimisa') {
+    return '<p class="warn">Cererea a fost trimisă. Se așteaptă răspunsul organizatorului.</p>';
+  }
+
+  if (a.status === 'respinsa') {
+    return '<p class="bad">Cererea a fost respinsă de organizator.</p>';
+  }
+
+  if (a.status === 'contract_generat' && !a.guest_terms) {
+    return '<p class="warn">Contractul a fost generat. Trebuie să accepți termenii.</p>';
+  }
+
+  if (a.status === 'contract_generat' && a.guest_terms && !a.organizer_terms) {
+    return '<p class="warn">Ai acceptat termenii. Se așteaptă acceptarea organizatorului.</p>';
+  }
+
+  if (a.status === 'contract_semnat') {
+    return '<p class="ok">Contract semnat. Statusul tău la nuntă este ocupat.</p>';
+  }
+
+  return '<p class="warn">Status necunoscut.</p>';
+}
+
+function inviteStatus(i) {
+  if (i.status === 'trimisa') {
+    return '<p class="warn">Ai primit o invitație directă. Poți să o accepți sau să o respingi.</p>';
+  }
+
+  if (i.status === 'acceptata') {
+    return '<p class="ok">Ai acceptat invitația. Organizatorul a fost notificat.</p>';
+  }
+
+  if (i.status === 'respinsa') {
+    return '<p class="bad">Ai respins invitația. Organizatorul a fost notificat.</p>';
+  }
+
+  return '<p class="warn">Status necunoscut.</p>';
+}
+
+const body = `
+<h1>Istoric participări</h1>
+
+<p>
+  Aici vezi invitațiile primite, cererile trimise, contractele
+  și recenziile după participare.
+</p>
+
+<h2>Invitații directe primite</h2>
+
+<div class="list">
+  ${
+    invites.map(i => `
+      <div class="card">
+        <h3>${i.title}</h3>
+
+        <p>${i.location} - ${i.event_date}</p>
+
+        <p>
+          Organizator:
+          <a href="/profile/${i.organizer_id}">
+            ${i.first_name} ${i.last_name}
+          </a>
+        </p>
+
+        <p>Status invitație: <b>${i.status}</b></p>
+
+        ${inviteStatus(i)}
+
+        ${
+          i.status === 'trimisa'
+            ? `
+              <form method="post" action="/invites/${i.id}/accept">
+                <button type="submit">Accept invitația</button>
+              </form>
+
+              <form method="post" action="/invites/${i.id}/reject">
+                <button type="submit" class="secondary">Respinge invitația</button>
+              </form>
+            `
+            : ''
+        }
+
+        <a class="btn" href="/weddings/${i.wedding_id}">
+          Vezi pagina evenimentului
+        </a>
+      </div>
+    `).join('') || '<p>Nu ai invitații directe momentan.</p>'
+  }
+</div>
+
+<h2>Cererile mele și contracte</h2>
+
+<div class="list">
+  ${
+    apps.map(a => `
+      <div class="card">
+        <h3>${a.title}</h3>
+
+        <p>${a.location} - ${a.event_date}</p>
+
+        <p>
+          Organizator:
+          <a href="/profile/${a.organizer_id}">
+            ${a.first_name} ${a.last_name}
+          </a>
+        </p>
+
+        <p>Status: <b>${a.status}</b></p>
+
+        ${appStatus(a)}
+
+        ${
+          a.contract_text
+            ? `
+              <h4>Contract generat</h4>
+
+              <pre>${a.contract_text}</pre>
+
+              <p><b>Termeni organizator:</b> ${a.organizer_terms ? 'acceptați' : 'neacceptați'}</p>
+              <p><b>Termeni nuntaș:</b> ${a.guest_terms ? 'acceptați' : 'neacceptați'}</p>
+            `
+            : ''
+        }
+
+        ${
+          a.status === 'contract_generat' && !a.guest_terms
+            ? `
+              <form method="post" action="/applications/${a.id}/guest-terms">
+                <label>
+                  <input type="checkbox" name="guest_terms" value="1" required>
+                  Sunt de acord cu termenii și condițiile contractului
+                </label>
+
+                <button type="submit">Accept termenii</button>
+              </form>
+            `
+            : ''
+        }
+
+        ${
+          a.status === 'contract_semnat'
+            ? `
+              <a class="btn" href="/reviews/new/${a.wedding_id}/${a.organizer_id}">
+                Lasă recenzie organizatorului
+              </a>
+            `
+            : ''
+        }
+      </div>
+    `).join('') || '<p>Nu ai cereri sau contracte momentan.</p>'
+  }
+</div>
+`;
+%>
+
+<%- include('layout', { body }) %>

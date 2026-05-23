@@ -1,0 +1,24 @@
+<%
+  const body = profile
+    ? `
+      <div class="card wide">
+        <h1>Profil public: ${profile.first_name} ${profile.last_name}</h1>
+        <p><b>Rol:</b> ${profile.role}</p>
+        <p>${profile.description || 'Fără descriere.'}</p>
+        ${profile.profile_image ? `<img class="avatar" src="${profile.profile_image}">` : ''}
+      </div>
+
+      <h2>Recenzii primite</h2>
+      ${
+        reviews.map(r => `
+          <div class="card">
+            <b>${r.stars}/5 stele</b>
+            <p>${r.comment}</p>
+            <small>De la ${r.first_name} ${r.last_name}, pentru evenimentul ${r.title}</small>
+          </div>
+        `).join('') || '<p>Acest utilizator nu are încă recenzii.</p>'
+      }
+    `
+    : '<p>Profilul nu există.</p>';
+%>
+<%- include('layout', { body }) %>

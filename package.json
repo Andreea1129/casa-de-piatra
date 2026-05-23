@@ -1,0 +1,20 @@
+{
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "latest",
+    "connect-sqlite3": "latest",
+    "ejs": "latest",
+    "express": "latest",
+    "express-session": "latest",
+    "multer": "latest",
+    "nodemailer": "latest",
+    "sqlite3": "latest",
+    "uuid": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest"
+  }
+}

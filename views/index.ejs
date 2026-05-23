@@ -1,0 +1,38 @@
+<%
+  const body = `
+    <section class="hero">
+      <h1>Platforma care transformă locurile libere la nuntă în invitați de încredere</h1>
+      <p>Mirii publică evenimente, nuntașii aplică sau primesc invitații, iar platforma generează contracte de reciprocitate.</p>
+    </section>
+
+    <h2>Nunți disponibile</h2>
+
+    ${user && user.role === 'nuntas' ? `
+      <form method="get" action="/">
+        <div class="filters">
+          <input type="text" name="locatie" placeholder="Locație" value="${filters.locatie || ''}">
+          <input type="date" name="data" value="${filters.data || ''}">
+          <input type="number" name="buget_min" placeholder="Buget minim (RON)" min="0" value="${filters.buget_min || ''}">
+          <input type="number" name="buget_max" placeholder="Buget maxim (RON)" min="0" value="${filters.buget_max || ''}">
+          <button type="submit">Filtrează</button>
+          ${filters.locatie || filters.data || filters.buget_min || filters.buget_max ? `<a href="/">Resetează</a>` : ''}
+        </div>
+      </form>
+    ` : ''}
+
+    <div class="grid">
+      ${weddings.map(w => `
+        <article class="card">
+          <h3>${w.title}</h3>
+          <p><b>Organizatori:</b> ${w.first_name} ${w.last_name}</p>
+          <p><b>Locație:</b> ${w.location}</p>
+          <p><b>Data:</b> ${w.event_date}</p>
+          <p><b>Locuri libere:</b> ${w.free_seats}</p>
+          <p><b>Dar estimat:</b> ${w.estimated_gift} RON</p>
+          <a class="btn" href="/weddings/${w.id}">Vezi detalii</a>
+        </article>
+      `).join('')}
+    </div>
+  `;
+%>
+<%- include('layout', { body }) %>
